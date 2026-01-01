@@ -1,0 +1,417 @@
+openapi: 3.0.0
+info:
+  title: NVIDIA Isaac API for Humanoid Robotics
+  description: API for Isaac Sim simulation, Isaac ROS perception, and Nav2 navigation in humanoid robotics
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /isaac/simulate-environment:
+    post:
+      summary: Create and run Isaac Sim environment
+      description: Creates a photorealistic simulation environment for humanoid robot training
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                environment_config:
+                  type: object
+                  description: Configuration for the simulation environment
+                  properties:
+                    scene_file:
+                      type: string
+                      description: Path to USD scene file
+                    physics_config:
+                      type: object
+                      description: Physics simulation parameters
+                    lighting_config:
+                      type: object
+                      description: Lighting configuration
+                    robot_spawn_points:
+                      type: array
+                      items:
+                        type: object
+                      description: Predefined robot spawn locations
+                robot_id:
+                  type: string
+                  description: ID of the robot to simulate
+                duration:
+                  type: number
+                  format: float
+                  description: Duration of simulation in seconds
+      responses:
+        '200':
+          description: Simulation environment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+        '400':
+          description: Invalid request or configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /isaac/process-perception:
+    post:
+      summary: Process sensor data through Isaac ROS pipeline
+      description: Processes sensor data using Isaac ROS acceleration for perception tasks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sensor_data:
+                  type: object
+                  description: Raw sensor data from robot sensors
+                  properties:
+                    camera_data:
+                      type: array
+                      items:
+                        type: string
+                        format: binary
+                      description: Camera image data
+                    lidar_data:
+                      type: object
+                      description: LiDAR point cloud data
+                    imu_data:
+                      type: object
+                      description: IMU sensor data
+                pipeline_config:
+                  type: object
+                  description: Configuration for the perception pipeline
+                robot_id:
+                  type: string
+                  description: ID of the robot whose data is being processed
+      responses:
+        '200':
+          description: Perception processing completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerceptionResponse'
+        '400':
+          description: Invalid sensor data or configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /isaac/plan-navigation:
+    post:
+      summary: Plan navigation path using Nav2
+      description: Plans a navigation path for a bipedal humanoid robot using Nav2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                robot_id:
+                  type: string
+                  description: ID of the robot to plan navigation for
+                start_pose:
+                  $ref: '#/components/schemas/Pose'
+                  description: Starting pose of the robot
+                goal_pose:
+                  $ref: '#/components/schemas/Pose'
+                  description: Goal pose for navigation
+                map_id:
+                  type: string
+                  description: ID of the map to use for planning
+                robot_config:
+                  type: object
+                  description: Robot-specific configuration for navigation
+                  properties:
+                    robot_type:
+                      type: string
+                      enum: [bipedal, wheeled, aerial]
+                      description: Type of robot
+                    footstep_constraints:
+                      type: object
+                      description: Constraints for bipedal footstep planning
+      responses:
+        '200':
+          description: Navigation path planned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NavigationResponse'
+        '400':
+          description: Invalid pose or configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /isaac/unified-brain/status:
+    get:
+      summary: Get status of the unified robot brain
+      parameters:
+        - name: robot_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the robot to get status for
+      responses:
+        '200':
+          description: Unified robot brain status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedBrainStatus'
+        '404':
+          description: Robot not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    SimulationResponse:
+      type: object
+      properties:
+        session_id:
+          type: string
+          description: Unique identifier for the simulation session
+        status:
+          type: string
+          enum: [CREATED, RUNNING, PAUSED, COMPLETED, FAILED]
+          description: Current status of the simulation
+        environment_id:
+          type: string
+          description: ID of the simulation environment
+        duration:
+          type: number
+          format: float
+          description: Actual duration of simulation in seconds
+        synthetic_data_generated:
+          type: number
+          format: int64
+          description: Amount of synthetic data generated during simulation
+
+    PerceptionResponse:
+      type: object
+      properties:
+        pipeline_id:
+          type: string
+          description: Unique identifier for the perception pipeline
+        status:
+          type: string
+          enum: [PROCESSING, COMPLETED, FAILED]
+          description: Current status of the perception processing
+        results:
+          type: object
+          description: Results from perception processing
+          properties:
+            object_detections:
+              type: array
+              items:
+                $ref: '#/components/schemas/ObjectDetection'
+            pose_estimate:
+              $ref: '#/components/schemas/Pose'
+            feature_points:
+              type: array
+              items:
+                $ref: '#/components/schemas/Point'
+        processing_time:
+          type: number
+          format: float
+          description: Time taken for processing in seconds
+
+    NavigationResponse:
+      type: object
+      properties:
+        plan_id:
+          type: string
+          description: Unique identifier for the navigation plan
+        status:
+          type: string
+          enum: [PLANNING, COMPLETED, FAILED]
+          description: Current status of the navigation planning
+        path:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pose'
+          description: Planned navigation path as sequence of poses
+        footstep_plan:
+          type: array
+          items:
+            $ref: '#/components/schemas/Footstep'
+          description: Footstep plan for bipedal navigation (if applicable)
+        estimated_duration:
+          type: number
+          format: float
+          description: Estimated time to execute the plan in seconds
+
+    UnifiedBrainStatus:
+      type: object
+      properties:
+        brain_id:
+          type: string
+          description: Unique identifier for the unified brain instance
+        status:
+          type: string
+          enum: [IDLE, PERCEIVING, PLANNING, ACTING, ERROR]
+          description: Current status of the unified brain
+        active_modules:
+          type: array
+          items:
+            type: string
+          description: List of currently active modules
+        last_decision:
+          type: string
+          description: Description of the last decision made by the brain
+        safety_status:
+          type: string
+          enum: [SAFE, WARNING, DANGER]
+          description: Current safety status of the system
+        timestamp:
+          type: string
+          format: date-time
+          description: When the status was last updated
+
+    ObjectDetection:
+      type: object
+      properties:
+        object_id:
+          type: string
+          description: Unique identifier for the detected object
+        class_name:
+          type: string
+          description: Classification of the object
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score of the detection
+        bounding_box:
+          $ref: '#/components/schemas/BoundingBox'
+          description: 2D bounding box of the object in image coordinates
+        pose:
+          $ref: '#/components/schemas/Pose'
+          description: 3D pose of the object in world coordinates
+
+    BoundingBox:
+      type: object
+      properties:
+        x_min:
+          type: number
+          format: float
+        y_min:
+          type: number
+          format: float
+        x_max:
+          type: number
+          format: float
+        y_max:
+          type: number
+          format: float
+
+    Pose:
+      type: object
+      properties:
+        position:
+          $ref: '#/components/schemas/Position'
+        orientation:
+          $ref: '#/components/schemas/Quaternion'
+
+    Position:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+
+    Quaternion:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+        w:
+          type: number
+          format: float
+
+    Point:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+
+    Footstep:
+      type: object
+      properties:
+        foot_id:
+          type: string
+          enum: [left, right]
+          description: Which foot this step is for
+        pose:
+          $ref: '#/components/schemas/Pose'
+          description: 3D pose where the foot should be placed
+        support_type:
+          type: string
+          enum: [single, double]
+          description: Type of support during this step
+
+    ErrorResponse:
+      type: object
+      properties:
+        error_code:
+          type: string
+          description: Code identifying the error
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details (optional)

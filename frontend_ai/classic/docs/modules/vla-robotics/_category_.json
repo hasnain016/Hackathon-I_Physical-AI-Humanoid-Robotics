@@ -1,0 +1,8 @@
+{
+  "label": "Vision-Language-Action (VLA) for Humanoid Robotics",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "modules/vla-robotics/index"
+  }
+}

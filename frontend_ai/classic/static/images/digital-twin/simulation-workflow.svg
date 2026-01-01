@@ -1,0 +1,45 @@
+<!-- Simulation Workflow Diagram -->
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <title>Simulation Workflow</title>
+  <desc>Conceptual diagram showing the workflow from physical robot to simulation to ROS 2 integration</desc>
+
+  <!-- Steps -->
+  <rect x="50" y="50" width="150" height="80" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <text x="125" y="80" text-anchor="middle" font-size="14" font-weight="bold">Physical</text>
+  <text x="125" y="100" text-anchor="middle" font-size="12">Robot</text>
+
+  <rect x="250" y="50" width="150" height="80" fill="#d0e8ff" stroke="#333" stroke-width="2"/>
+  <text x="325" y="80" text-anchor="middle" font-size="14" font-weight="bold">Gazebo</text>
+  <text x="325" y="100" text-anchor="middle" font-size="12">Physics</text>
+
+  <rect x="450" y="50" width="150" height="80" fill="#ffe0e0" stroke="#333" stroke-width="2"/>
+  <text x="525" y="80" text-anchor="middle" font-size="14" font-weight="bold">Unity</text>
+  <text x="525" y="100" text-anchor="middle" font-size="12">Visualization</text>
+
+  <rect x="650" y="50" width="150" height="80" fill="#fff2cc" stroke="#333" stroke-width="2"/>
+  <text x="725" y="80" text-anchor="middle" font-size="14" font-weight="bold">ROS 2</text>
+  <text x="725" y="100" text-anchor="middle" font-size="12">Integration</text>
+
+  <!-- Workflow arrows -->
+  <line x1="200" y1="90" x2="250" y2="90" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="90" x2="450" y2="90" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="90" x2="650" y2="90" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Sensor Simulation -->
+  <rect x="250" y="200" width="150" height="80" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="325" y="230" text-anchor="middle" font-size="14" font-weight="bold">Sensor</text>
+  <text x="325" y="250" text-anchor="middle" font-size="12">Simulation</text>
+
+  <!-- Arrow from Gazebo to Sensor -->
+  <line x1="325" y1="130" x2="325" y2="200" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow from Sensor to ROS 2 -->
+  <line x1="325" y1="240" x2="725" y2="130" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

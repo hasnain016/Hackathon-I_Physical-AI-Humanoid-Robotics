@@ -1,0 +1,169 @@
+/**
+ * TechnologyStackSection component styles
+ * Using the specified color palette: #EC4186 (primary), #38124A (secondary), #EE544A (accent), #FFFFFF (background)
+ */
+
+.techStack {
+  width: 100%;
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, var(--ifm-color-secondary) 0%, #2a0d37 100%);
+  color: var(--ifm-color-white);
+}
+
+.techStack__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.techStack__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.techStack__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000000;
+}
+
+.techStack__subtitle {
+  font-size: 1.25rem;
+  color: #333333;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.techStack__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.techStack__category {
+  margin-bottom: 2rem;
+}
+
+.techStack__categoryTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.techStack__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.techStack__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 120px;
+  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.techStack__item:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.techStack__itemIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(236, 65, 134, 0.2);
+  border-radius: 50%;
+  color: var(--ifm-color-primary);
+}
+
+.techStack__itemName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000000;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .techStack {
+    padding: 3rem 1rem;
+  }
+
+  .techStack__headline {
+    font-size: 2rem;
+  }
+
+  .techStack__items {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .techStack {
+    padding: 2rem 1rem;
+  }
+
+  .techStack__headline {
+    font-size: 1.75rem;
+  }
+
+  .techStack__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .techStack__items {
+    justify-content: center;
+  }
+
+  .techStack__item {
+    min-width: 100px;
+    padding: 1rem;
+  }
+
+  .techStack__itemIcon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .techStack__headline {
+    font-size: 1.5rem;
+  }
+
+  .techStack__categoryTitle {
+    font-size: 1.25rem;
+  }
+
+  .techStack__item {
+    min-width: 80px;
+    padding: 0.75rem;
+  }
+
+  .techStack__itemIcon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Accessibility */
+.techStack__item:focus {
+  outline: 2px solid var(--ifm-color-white);
+  outline-offset: 2px;
+}

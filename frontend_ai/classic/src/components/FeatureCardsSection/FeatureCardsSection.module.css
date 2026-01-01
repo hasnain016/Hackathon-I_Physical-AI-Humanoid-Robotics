@@ -1,0 +1,184 @@
+/**
+ * FeatureCardsSection component styles
+ * Using the specified color palette: #EC4186 (primary), #38124A (secondary), #EE544A (accent), #91ADC8 (background)
+ */
+
+.featureCards {
+  width: 100%;
+  padding: 4rem 1rem;
+  background-color: var(--ifm-color-white);
+  color: var(--ifm-color-secondary);
+}
+
+.featureCards__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.featureCards__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.featureCards__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000000;
+}
+
+.featureCards__subtitle {
+  font-size: 1.25rem;
+  color: #333333;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.featureCards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.featureCard {
+  background-color: var(--ifm-color-white);
+  border: 1px solid rgba(56, 18, 74, 0.1);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.featureCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ifm-color-primary), var(--ifm-color-accent));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.featureCard:hover::before {
+  transform: scaleX(1);
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(236, 65, 134, 0.18);
+  border-color: rgba(236, 65, 134, 0.3);
+}
+
+.featureCard__icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(236, 65, 134, 0.1) 0%, rgba(56, 18, 74, 0.1) 100%);
+  border-radius: 50%;
+  color: var(--ifm-color-primary);
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.featureCard:hover .featureCard__icon {
+  transform: scale(1.1);
+}
+
+.featureCard__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--ifm-color-secondary);
+}
+
+.featureCard__description {
+  font-size: 1rem;
+  color: #333333;
+  line-height: 1.7;
+  margin: 0;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .featureCards {
+    padding: 3rem 1rem;
+  }
+
+  .featureCards__headline {
+    font-size: 2rem;
+  }
+
+  .featureCards__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .featureCards {
+    padding: 2rem 1rem;
+  }
+
+  .featureCards__headline {
+    font-size: 1.75rem;
+  }
+
+  .featureCards__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .featureCards__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featureCard {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featureCards__headline {
+    font-size: 1.5rem;
+  }
+
+  .featureCard__icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .featureCard__title {
+    font-size: 1.3rem;
+  }
+
+  .featureCard__description {
+    font-size: 0.95rem;
+  }
+}
+
+/* Accessibility */
+.featureCard:focus-within {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

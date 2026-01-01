@@ -1,0 +1,35 @@
+<!-- Digital Twin Architecture Diagram -->
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <title>Digital Twin Architecture Overview</title>
+  <desc>Conceptual diagram showing the relationship between physical robot, digital twin, and simulation environments</desc>
+
+  <!-- Physical Robot -->
+  <rect x="50" y="50" width="200" height="100" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <text x="150" y="80" text-anchor="middle" font-size="16" font-weight="bold">Physical Robot</text>
+
+  <!-- Gazebo Simulation -->
+  <rect x="300" y="50" width="200" height="100" fill="#d0e8ff" stroke="#333" stroke-width="2"/>
+  <text x="400" y="80" text-anchor="middle" font-size="16" font-weight="bold">Gazebo</text>
+  <text x="400" y="100" text-anchor="middle" font-size="14">Physics Simulation</text>
+
+  <!-- Unity Visualization -->
+  <rect x="550" y="50" width="200" height="100" fill="#ffe0e0" stroke="#333" stroke-width="2"/>
+  <text x="650" y="80" text-anchor="middle" font-size="16" font-weight="bold">Unity</text>
+  <text x="650" y="100" text-anchor="middle" font-size="14">Visualization</text>
+
+  <!-- Digital Twin -->
+  <rect x="300" y="200" width="200" height="100" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="400" y="230" text-anchor="middle" font-size="16" font-weight="bold">Digital Twin</text>
+  <text x="400" y="250" text-anchor="middle" font-size="14">Virtual Replica</text>
+
+  <!-- Synchronization Arrow -->
+  <line x1="150" y1="150" x2="400" y2="200" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="275" y="170" font-size="12">Real-time Sync</text>
+
+  <!-- Arrow Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

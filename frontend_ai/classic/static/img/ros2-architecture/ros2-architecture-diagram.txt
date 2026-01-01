@@ -1,0 +1,91 @@
+# ROS 2 Architecture Diagram - Nodes, Topics, and Services
+
+## Nodes, Topics, and Services Relationship
+
+```
+                    ROS 2 Network
+                 +------------------+
+                 |                  |
+                 |   [Node A]       |    [Node B]
+                 |   Publisher      |     Subscriber
+                 |   to /topic1     |     to /topic1
+                 |                  |     Publisher
+                 |                  |     to /topic2
+                 |                  |     to /service1
+            +----+----+        +----+----+
+            |         |        |         |
+            | /topic1 |<-------| /topic1 |
+            |         | Pub/Sub|         |
+            +---------+        +---------+
+                 |                   |
+                 |                   |
+            +----v----+        +----v----+
+            |         |        |         |
+            | /topic2 |------->| /topic2 |
+            |         | Pub/Sub|         |
+            +---------+        +---------+
+                 |                   |
+                 |                   |
+            +----v----+        +----v----+
+            | Service |<------>| Service |
+            | Server  |<-------| Client  |
+            | /service| Request| /service|
+            |    1    | Reply  |    1    |
+            +---------+        +---------+
+```
+
+## Nervous System Analogy
+
+```
+                    Biological Nervous System
+                 +---------------------------+
+                 |      Brain (Node A)      |
+                 | Processing & Decision    |
+                 | Making Center            |
+                 +-----------+--------------+
+                             |
+                    +--------v--------+
+                    | Neural Pathways  |
+                    | (Topics)         |
+                    +--------+---------+
+                             |
+                 +------------v-------------+
+                 | Spinal Cord & Nerves    |
+                 | (Message Transmission)  |
+                 +------------+------------+
+                             |
+            +----------------v----------------+
+            | Effectors (Node B, C, D, etc.) |
+            | Muscles, Glands, etc.          |
+            | Respond to Brain Signals       |
+            +--------------------------------+
+```
+
+## ROS 2 Nervous System Comparison
+
+```
+                    ROS 2 "Nervous System"
+                 +---------------------------+
+                 | Sensing Nodes (Node A)   |
+                 | Camera, LIDAR, IMU, etc. |
+                 | Collect Environmental    |
+                 | Information              |
+                 +-----------+--------------+
+                             |
+                    +--------v--------+
+                    | ROS 2 Topics   |
+                    | (Communication)|
+                    +--------+---------+
+                             |
+                 +------------v-------------+
+                 | Processing Nodes        |
+                 | Localization, Planning, |
+                 | Perception, etc.        |
+                 +------------+------------+
+                             |
+            +----------------v----------------+
+            | Action Nodes (Node B, C, etc.) |
+            | Motor Controllers, etc.        |
+            | Execute Robot Actions          |
+            +--------------------------------+
+```

@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" fill-rule="evenodd">
+    <!-- Simplified Robot Head -->
+    <rect x="10" y="8" width="12" height="12" rx="2" fill="#38124A"/>
+
+    <!-- Robot Eyes -->
+    <circle cx="14" cy="12" r="1" fill="white"/>
+    <circle cx="18" cy="12" r="1" fill="white"/>
+
+    <!-- Robot Body -->
+    <rect x="8" y="20" width="16" height="8" rx="1" fill="#EC4186"/>
+
+    <!-- Robot Antenna -->
+    <line x1="16" y1="8" x2="16" y2="5" stroke="#38124A" stroke-width="1"/>
+    <circle cx="16" cy="4" r="1" fill="#EC4186"/>
+  </g>
+</svg>

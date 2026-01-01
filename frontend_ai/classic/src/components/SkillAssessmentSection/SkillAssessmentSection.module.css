@@ -1,0 +1,291 @@
+.skillAssessment {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.skillAssessment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d1d5db' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.3;
+}
+
+.skillAssessment__container {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 0 var(--ifm-spacing-horizontal);
+  position: relative;
+  z-index: 1;
+}
+
+.skillAssessment__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.skillAssessment__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.skillAssessment__subtitle {
+  font-size: 1.25rem;
+  color: var(--ifm-color-emphasis-700);
+  margin: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quizContainer {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--ifm-color-emphasis-200);
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #EC4186, #38124A);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.questionContainer {
+  text-align: center;
+}
+
+.questionNumber {
+  font-size: 1rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.questionText {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.optionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.optionButton {
+  text-align: left;
+  padding: 1.25rem;
+  border: 2px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.optionButton:hover {
+  border-color: #EC4186;
+  background: #fdf2f8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(236, 65, 134, 0.1);
+}
+
+.optionButton:focus {
+  outline: 2px solid #EC4186;
+  outline-offset: 2px;
+}
+
+.optionContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.optionIndex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.optionLabel {
+  font-size: 1.1rem;
+  color: var(--ifm-color-emphasis-900);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.resultsContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.recommendedModules {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.moduleCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.moduleCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.moduleIndex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #EC4186, #38124A);
+  color: white;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.moduleContent {
+  flex: 1;
+}
+
+.moduleTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.moduleDescription {
+  color: var(--ifm-color-emphasis-700);
+  margin: 0 0 1rem 0;
+  line-height: 1.5;
+}
+
+.moduleButton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #EC4186, #38124A);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.moduleButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(236, 65, 134, 0.3);
+  color: white;
+}
+
+.resetButton {
+  display: block;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetButton:hover {
+  background: var(--ifm-color-emphasis-300);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .skillAssessment {
+    padding: 2rem 0;
+  }
+
+  .skillAssessment__headline {
+    font-size: 2rem;
+  }
+
+  .skillAssessment__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .quizContainer {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .questionText {
+    font-size: 1.25rem;
+  }
+
+  .optionContent {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .optionIndex {
+    align-self: flex-start;
+  }
+
+  .moduleCard {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .moduleIndex {
+    align-self: center;
+    margin: 0 0 0.5rem 0;
+  }
+}

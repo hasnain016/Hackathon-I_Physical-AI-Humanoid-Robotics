@@ -1,0 +1,297 @@
+openapi: 3.0.0
+info:
+  title: Vision-Language-Action (VLA) API for Humanoid Robotics
+  description: API for processing voice commands and executing robotic actions
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /vla/process-command:
+    post:
+      summary: Process a voice command and execute robotic actions
+      description: Takes a voice command, processes it through the VLA pipeline, and executes appropriate robotic actions
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                audio:
+                  type: string
+                  format: binary
+                  description: Audio file containing the spoken command
+                robot_id:
+                  type: string
+                  description: ID of the target robot
+                context:
+                  type: object
+                  description: Additional context for command processing
+                  properties:
+                    location:
+                      type: string
+                      description: Current robot location
+                    detected_objects:
+                      type: array
+                      items:
+                        type: string
+                      description: Objects currently detected by the robot
+      responses:
+        '200':
+          description: Command processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandResponse'
+        '400':
+          description: Invalid request or command
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /vla/command-status/{command_id}:
+    get:
+      summary: Get the status of a previously submitted command
+      parameters:
+        - name: command_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: ID of the command to check
+      responses:
+        '200':
+          description: Command status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandStatus'
+        '404':
+          description: Command not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /vla/perception-data:
+    get:
+      summary: Get current perception data from the robot
+      parameters:
+        - name: robot_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the robot to get perception data from
+      responses:
+        '200':
+          description: Perception data retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerceptionData'
+        '404':
+          description: Robot not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    CommandResponse:
+      type: object
+      properties:
+        command_id:
+          type: string
+          description: Unique identifier for the processed command
+        status:
+          type: string
+          enum: [PENDING, PROCESSING, EXECUTING, COMPLETED, FAILED]
+          description: Current status of the command
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Action'
+          description: List of actions generated from the command
+        estimated_duration:
+          type: number
+          format: float
+          description: Estimated time to complete all actions (in seconds)
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score of command understanding
+
+    CommandStatus:
+      type: object
+      properties:
+        command_id:
+          type: string
+          description: Unique identifier for the command
+        status:
+          type: string
+          enum: [PENDING, PROCESSING, EXECUTING, COMPLETED, FAILED]
+          description: Current status of the command
+        current_action:
+          $ref: '#/components/schemas/Action'
+          description: Currently executing action (if any)
+        completed_actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Action'
+          description: List of completed actions
+        progress:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Progress of the command execution (0.0 to 1.0)
+
+    Action:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the action
+        type:
+          type: string
+          enum: [NAVIGATE, GRASP, PLACE, SPEAK, DETECT, WAIT]
+          description: Type of action to execute
+        parameters:
+          type: object
+          description: Action-specific parameters
+        status:
+          type: string
+          enum: [PENDING, EXECUTING, COMPLETED, FAILED, CANCELLED]
+          description: Current status of the action
+        result:
+          type: object
+          description: Result data from action execution (optional)
+
+    PerceptionData:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: When the data was captured
+        detected_objects:
+          type: array
+          items:
+            $ref: '#/components/schemas/DetectedObject'
+          description: Objects detected in the environment
+        environment_map:
+          type: object
+          description: 3D map of the environment
+        robot_pose:
+          $ref: '#/components/schemas/Pose'
+          description: Robot's current position and orientation
+        sensor_data:
+          type: object
+          description: Raw sensor data from various sensors
+
+    DetectedObject:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the detected object
+        name:
+          type: string
+          description: Recognized name of the object
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score of object detection
+        bounding_box:
+          $ref: '#/components/schemas/BoundingBox'
+          description: 3D bounding box of the object
+        pose:
+          $ref: '#/components/schemas/Pose'
+          description: Position and orientation of the object
+
+    BoundingBox:
+      type: object
+      properties:
+        min_x:
+          type: number
+          format: float
+        min_y:
+          type: number
+          format: float
+        min_z:
+          type: number
+          format: float
+        max_x:
+          type: number
+          format: float
+        max_y:
+          type: number
+          format: float
+        max_z:
+          type: number
+          format: float
+
+    Pose:
+      type: object
+      properties:
+        position:
+          $ref: '#/components/schemas/Position'
+        orientation:
+          $ref: '#/components/schemas/Quaternion'
+
+    Position:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+
+    Quaternion:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+        w:
+          type: number
+          format: float
+
+    ErrorResponse:
+      type: object
+      properties:
+        error_code:
+          type: string
+          description: Code identifying the error
+        message:
+          type: string
+          description: Human-readable error message
+        details:
+          type: object
+          description: Additional error details (optional)

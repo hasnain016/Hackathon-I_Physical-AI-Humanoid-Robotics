@@ -1,0 +1,169 @@
+# API Contracts: AI & Robotics Education Platform Landing Website
+
+## Overview
+This document defines the API contracts for the landing page components that may require dynamic data. Static content will be embedded directly in the components, but certain sections may require API endpoints for dynamic content.
+
+## Base URL
+`https://api.ai-robotics-platform.com/v1`
+
+## Endpoints
+
+### GET /landing/sections
+Retrieve all landing page section data
+
+**Request:**
+```
+GET /landing/sections
+Headers:
+  Accept: application/json
+```
+
+**Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+
+**Response Body:**
+```json
+{
+  "hero": {
+    "headline": "AI & Robotics Education Platform",
+    "subtitle": "Learn cutting-edge AI and robotics technologies",
+    "ctaText": "Get Started",
+    "ctaUrl": "/register",
+    "illustration": {
+      "src": "/images/ai-robotics-illustration.svg",
+      "alt": "AI and Robotics Education"
+    }
+  },
+  "featureCards": [
+    {
+      "id": "ros2",
+      "icon": "/icons/ros2-icon.svg",
+      "title": "ROS 2 Integration",
+      "description": "Learn modern robotics with ROS 2 frameworks"
+    },
+    {
+      "id": "digital-twins",
+      "icon": "/icons/digital-twins-icon.svg",
+      "title": "Digital Twins",
+      "description": "Create virtual replicas of robotic systems"
+    },
+    {
+      "id": "humanoid-robotics",
+      "icon": "/icons/humanoid-icon.svg",
+      "title": "Humanoid Robotics",
+      "description": "Build and program advanced humanoid robots"
+    },
+    {
+      "id": "ai-agents",
+      "icon": "/icons/ai-agents-icon.svg",
+      "title": "AI Agents",
+      "description": "Develop intelligent agents for robotics"
+    },
+    {
+      "id": "simulation",
+      "icon": "/icons/simulation-icon.svg",
+      "title": "Simulation",
+      "description": "Test robotics in advanced simulation environments"
+    }
+  ],
+  "learningPath": [
+    {
+      "id": "beginner",
+      "title": "Beginner",
+      "description": "Introduction to AI and robotics concepts",
+      "duration": "2 weeks",
+      "prerequisites": []
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate",
+      "description": "Advanced robotics programming",
+      "duration": "4 weeks",
+      "prerequisites": ["beginner"]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "description": "Humanoid robotics and AI integration",
+      "duration": "6 weeks",
+      "prerequisites": ["intermediate"]
+    }
+  ],
+  "technologyStack": [
+    {
+      "id": "ai",
+      "name": "TensorFlow",
+      "category": "AI"
+    },
+    {
+      "id": "robotics",
+      "name": "ROS 2",
+      "category": "Robotics"
+    },
+    {
+      "id": "simulation",
+      "name": "Gazebo",
+      "category": "Simulation"
+    },
+    {
+      "id": "cloud",
+      "name": "AWS",
+      "category": "Cloud"
+    }
+  ]
+}
+```
+
+### GET /landing/stats
+Retrieve platform statistics for the trusted by section
+
+**Request:**
+```
+GET /landing/stats
+Headers:
+  Accept: application/json
+```
+
+**Response:**
+```
+Status: 200 OK
+Content-Type: application/json
+```
+
+**Response Body:**
+```json
+{
+  "studentCount": 15000,
+  "coursesCount": 24,
+  "instructorCount": 120,
+  "completionRate": "87%"
+}
+```
+
+## Error Responses
+
+All endpoints follow the standard error response format:
+
+```
+Status: 4xx/5xx
+Content-Type: application/json
+```
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": "Additional error details if applicable"
+  }
+}
+```
+
+## Common Headers
+All requests and responses include:
+- `Content-Type: application/json`
+- `X-API-Version: 1` (for request)
+- `X-RateLimit-Limit`, `X-RateLimit-Remaining` (for response)

@@ -1,0 +1,183 @@
+/**
+ * HeroSection component styles
+ * Updated to consistent purple solid background with white text
+ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* Using main page gradient */
+  color: #2c184b; /* Deep purple text to match theme */
+  padding: 3rem 1rem;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.hero__headline {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: #2c184b; /* Deep purple for contrast */
+}
+
+.hero__subtitle {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin: 0 0 2rem;
+  color: #3a2a5f; /* Darker purple for contrast */
+  max-width: 600px;
+}
+
+.hero__cta {
+  display: inline-block;
+  background: linear-gradient(135deg, #8a5ac5 0%, #6a3a9c 100%); /* Purple gradient to match theme */
+  color: white; /* White text for contrast */
+  padding: 1rem 2rem;
+  border-radius: 50px; /* Pill-shaped buttons like the main design */
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(138, 90, 197, 0.4); /* Purple shadow */
+}
+
+.hero__cta:hover {
+  background: linear-gradient(135deg, #6a3a9c 0%, #8a5ac5 100%); /* Reversed gradient on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(138, 90, 197, 0.5); /* Enhanced purple shadow */
+}
+
+.hero__illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  opacity: 0.95;
+  width: 100%;
+}
+
+.hero__illustration svg {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .hero {
+    min-height: 65vh;
+    padding: 2.5rem 1rem;
+  }
+
+  .hero__headline {
+    font-size: 2.5rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.25rem;
+  }
+
+  .hero__illustration svg {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 60vh;
+    padding: 2.5rem 1rem;
+  }
+
+  .hero__headline {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero__cta {
+    min-width: 180px;
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+  }
+
+  .hero__illustration svg {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 55vh;
+    padding: 2rem 1rem;
+  }
+
+  .hero__headline {
+    font-size: 1.75rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .hero__cta {
+    width: 100%;
+    max-width: 280px;
+    min-width: auto;
+    padding: 0.875rem 1.5rem;
+  }
+
+  .hero__illustration svg {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* Accessibility */
+.hero__cta:focus {
+  outline: 2px solid var(--ifm-color-white);
+  outline-offset: 2px;
+}

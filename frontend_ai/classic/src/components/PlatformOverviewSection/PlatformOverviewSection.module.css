@@ -1,0 +1,118 @@
+/**
+ * PlatformOverviewSection component styles
+ * Updated to consistent purple solid background with white text
+ */
+
+.platformOverview {
+  width: 100%;
+  padding: 4rem 1rem;
+  background: transparent; /* Using main page gradient */
+  color: #2c184b; /* Deep purple text to match theme */
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease 0.1s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.platformOverview__container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.platformOverview__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2c184b; /* Deep purple for contrast */
+}
+
+.platformOverview__description {
+  font-size: 1.25rem;
+  color: #3a2a5f; /* Darker purple for contrast */
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.platformOverview__keyPoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+
+.platformOverview__keyPoint {
+  background-color: rgba(255, 255, 255, 0.92); /* Semi-transparent white to match theme */
+  padding: 2rem;
+  border-radius: 16px; /* Match the new design */
+  border-left: 4px solid #8a5ac5; /* Purple accent to match theme */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Enhanced shadow to match new design */
+  backdrop-filter: blur(10px); /* Glass-like effect */
+}
+
+.platformOverview__keyPointTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c184b; /* Deep purple for better contrast */
+  margin-bottom: 0.5rem;
+}
+
+.platformOverview__keyPointDescription {
+  font-size: 0.95rem;
+  color: #3a2a5f; /* Darker purple for better contrast */
+  margin: 0;
+  line-height: 1.6; /* Consistent line height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .platformOverview {
+    padding: 3rem 1rem;
+  }
+
+  .platformOverview__headline {
+    font-size: 2rem;
+  }
+
+  .platformOverview__description {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .platformOverview {
+    padding: 2rem 1rem;
+  }
+
+  .platformOverview__headline {
+    font-size: 1.75rem;
+  }
+
+  .platformOverview__keyPoints {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .platformOverview__headline {
+    font-size: 1.5rem;
+  }
+
+  .platformOverview__description {
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility */
+.platformOverview__keyPoint:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

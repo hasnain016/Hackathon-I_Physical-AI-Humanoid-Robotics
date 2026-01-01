@@ -1,0 +1,166 @@
+/**
+ * PlatformFeaturesSection component styles
+ * Updated to consistent background with new color scheme
+ */
+
+.platformFeatures {
+  padding: 4rem 1rem;
+  background: transparent; /* Using main page gradient */
+  color: #2c184b; /* Deep purple text to match theme */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.platformFeatures__container {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+}
+
+.platformFeatures__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.platformFeatures__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2c184b; /* Deep purple to match theme */
+}
+
+.platformFeatures__subtitle {
+  font-size: 1.25rem;
+  color: #3a2a5f; /* Darker purple for better contrast */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.platformFeatures__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.featureCard {
+  background: rgba(255, 255, 255, 0.92); /* Semi-transparent white to match theme */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px; /* Match the new design */
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Enhanced shadow to match new design */
+  backdrop-filter: blur(10px); /* Glass-like effect */
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px rgba(138, 90, 197, 0.3); /* Purple shadow to match theme */
+  border-color: rgba(138, 90, 197, 0.6); /* Purple border on hover */
+}
+
+.featureIconContainer {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1rem;
+  color: #8a5ac5; /* Medium purple to match theme */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featureIcon {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.featureTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  color: #2c184b; /* Deep purple for better contrast */
+}
+
+.featureDescription {
+  font-size: 0.95rem;
+  color: #3a2a5f; /* Darker purple for better contrast */
+  margin: 0;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .platformFeatures {
+    padding: 3rem 1rem;
+  }
+
+  .platformFeatures__headline {
+    font-size: 2rem;
+  }
+
+  .platformFeatures__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .platformFeatures__grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .platformFeatures {
+    padding: 2.5rem 1rem;
+  }
+
+  .platformFeatures__headline {
+    font-size: 1.75rem;
+  }
+
+  .platformFeatures__subtitle {
+    font-size: 1rem;
+  }
+
+  .platformFeatures__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featureCard {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .platformFeatures {
+    padding: 2rem 1rem;
+  }
+
+  .platformFeatures__headline {
+    font-size: 1.5rem;
+  }
+
+  .featureCard {
+    padding: 1.5rem;
+  }
+}
+
+/* Accessibility */
+.featureCard:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}

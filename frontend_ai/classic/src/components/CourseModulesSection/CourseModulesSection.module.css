@@ -1,0 +1,179 @@
+.courseModules {
+  padding: 4rem 0;
+  background: transparent; /* Using main page gradient */
+  color: #2c184b; /* Deep purple text to match theme */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.courseModules__container {
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 0 var(--ifm-spacing-horizontal);
+}
+
+.courseModules__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.courseModules__headline {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #2c184b; /* Deep purple to match theme */
+}
+
+.courseModules__subtitle {
+  font-size: 1.2rem;
+  color: #3a2a5f; /* Darker purple for better contrast */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.courseModules__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.moduleCard {
+  background: rgba(255, 255, 255, 0.92); /* Semi-transparent white to match theme */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px; /* Match the new design */
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Enhanced shadow to match new design */
+  backdrop-filter: blur(10px); /* Glass-like effect */
+}
+
+.moduleCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px rgba(138, 90, 197, 0.3); /* Purple shadow to match theme */
+  border-color: rgba(138, 90, 197, 0.6); /* Purple border on hover */
+  transition: all 0.3s ease;
+}
+
+.moduleCard__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  color: #8a5ac5; /* Medium purple to match theme */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moduleIcon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.moduleCard__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #2c184b; /* Deep purple for better contrast */
+}
+
+.moduleCard__description {
+  font-size: 1rem;
+  color: #3a2a5f; /* Darker purple for better contrast */
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.moduleCard__button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #8a5ac5 0%, #6a3a9c 100%); /* Purple gradient to match theme */
+  color: white; /* White text for contrast */
+  text-decoration: none;
+  border-radius: 50px; /* Pill-shaped buttons like the main design */
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  align-self: center;
+  margin-top: auto;
+  box-shadow: 0 4px 15px rgba(138, 90, 197, 0.3); /* Purple shadow */
+}
+
+.moduleCard__button:hover {
+  background: linear-gradient(135deg, #6a3a9c 0%, #8a5ac5 100%); /* Reversed gradient on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(138, 90, 197, 0.4); /* Enhanced purple shadow */
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Tablet and mobile responsiveness */
+@media (max-width: 996px) {
+  .courseModules {
+    padding: 3rem 0;
+  }
+
+  .courseModules__headline {
+    font-size: 2rem;
+  }
+
+  .courseModules__grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .courseModules__headline {
+    font-size: 1.8rem;
+  }
+
+  .courseModules__subtitle {
+    font-size: 1rem;
+  }
+
+  .moduleCard {
+    padding: 1.5rem;
+  }
+
+  .moduleCard__title {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .courseModules {
+    padding: 2rem 0;
+  }
+
+  .courseModules__headline {
+    font-size: 1.6rem;
+  }
+
+  .courseModules__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .moduleCard {
+    padding: 1.5rem;
+  }
+}

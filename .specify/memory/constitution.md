@@ -1,56 +1,113 @@
-<!-- Sync Impact Report:
-Version change: 1.0.0 → 1.1.0
-List of modified principles: [AI-Robotics First, Spec-Driven Development, Test-First (NON-NEGOTIABLE), Integration Testing, Observability & Documentation, Simplicity & YAGNI] → [Technical Accuracy (ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA), Spec-Driven Development & Reproducible Code, Test-First (NON-NEGOTIABLE), Integration Testing for AI/Robotics Systems, Clear Instructional Documentation, Simplicity & Educational Clarity]
-Added sections: Updated principles to reflect project requirements
+<!-- SYNC IMPACT REPORT
+Version change: N/A → 1.0.0
+Added sections: All principles and standards for the Unified Book + RAG Chatbot Capstone on Physical AI & Humanoid Robotics project
 Removed sections: N/A
-Templates requiring updates:
-  - .specify/templates/plan-template.md ✅ updated
-  - .specify/templates/spec-template.md ✅ updated
-  - .specify/templates/tasks-template.md ✅ updated
-  - .specify/templates/commands/*.md ⚠ pending
-  - README.md ⚠ pending
+Templates requiring updates: ⚠ pending (plan-template.md, spec-template.md, tasks-template.md)
 Follow-up TODOs: None
 -->
 
-# AI/Robotics Book with RAG Chatbot Constitution
+# Project Constitution
+
+## Project Information
+
+- **Project Name**: Unified Book + RAG Chatbot Capstone on Physical AI & Humanoid Robotics
+- **Constitution Version**: 1.0.0
+- **Ratification Date**: 2025-12-23
+- **Last Amended Date**: 2025-12-23
 
 ## Core Principles
 
-### Technical Accuracy (ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA)
-All implementations must be technically accurate and validated against official documentation; Code examples must work with specified robotics frameworks (ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA); Content must reference official docs and reputable robotics sources with IEEE citations.
+### Technical Accuracy
+**Rule**: All robotic system descriptions must be grounded in established robotics standards (ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA systems) and verifiable through official documentation.
+**Rationale**: Ensures the educational content meets professional robotics engineering standards and can be trusted by readers with intermediate-advanced AI/robotics background.
 
-### Spec-Driven Development & Reproducible Code
-Every feature starts with a complete specification document; All development follows the SDD workflow (spec → plan → tasks → implementation); Code must be runnable in Spec-Kit Plus environment; Specifications must be validated with acceptance criteria before implementation begins.
+### Pedagogical Clarity
+**Rule**: Content must be structured for clear understanding by an audience with intermediate–advanced AI/robotics background.
+**Rationale**: The book and chatbot must serve their educational purpose effectively without oversimplifying complex robotics concepts.
 
-### Test-First (NON-NEGOTIABLE)
-TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced; All features must be testable with clear acceptance criteria before implementation; Code must execute without errors in the target environment.
+### Reproducibility
+**Rule**: All explanations must be backed by executable code examples within Spec-Kit Plus or Claude Code framework.
+**Rationale**: Readers must be able to reproduce the examples and workflows described in the book, ensuring practical learning outcomes.
 
-### Integration Testing for AI/Robotics Systems
-Focus areas requiring integration tests: Full RAG architecture (FastAPI, Qdrant, Neon, OpenAI Agents/ChatKit), API contracts between AI/robotics components, External service integrations, End-to-end functionality of RAG chatbot, Data flow between system modules.
+### Engineering Rigor
+**Rule**: All methodologies must follow verifiable robotics practices with traceable sources from official documentation, standards, whitepapers, or academic research.
+**Rationale**: Maintains the technical integrity and professional credibility of the content for advanced practitioners.
 
-### Clear Instructional Documentation
-All code must be well-documented with educational explanations suitable for AI/robotics learners; Content must be clear, instructional writing for AI/robotics learners; Docusaurus-compatible structure required; Diagrams must be reproducible from text/code; RAG chatbot answers only from book content or user-selected text.
+### Consistency
+**Rule**: Book content and RAG chatbot knowledge base must remain synchronized and consistent.
+**Rationale**: Ensures users receive consistent information regardless of whether they access content through the book or interact with the chatbot.
 
-### Simplicity & Educational Clarity
-Start simple, avoid over-engineering; Only implement features that directly support AI/robotics learning objectives; Minimal viable solutions preferred over complex architectures; Focus on educational clarity over production complexity; Content must be reproducible and verified against official standards.
+### Safety and Alignment
+**Rule**: All content must adhere to robotics safety guidelines and responsible AI principles.
+**Rationale**: Critical for humanoid robotics applications where safety and ethical considerations are paramount.
 
-## Additional Constraints
+## Key Standards
 
-Technology Stack: Python (FastAPI, Qdrant), JavaScript (Docusaurus), with ROS 2, Gazebo, Unity, NVIDIA Isaac, VLA integration
-Compliance: IEEE citation standards, official documentation references, verified robotics content
-Deployment: GitHub Pages deployment required, all code must be runnable in Spec-Kit Plus
-Security: RAG chatbot restricted to book content and user-selected text only
-Scope: 8–12 chapters (~20k–30k words), complete RAG architecture implementation
+### Verification Requirements
+- All robotic system descriptions must be verifiable through official documentation (ROS 2, NVIDIA Isaac, OpenAI, Gazebo, Unity)
+- Minimum 40% of factual claims must reference primary or canonical technical sources (official docs, standards, whitepapers, academic robotics research)
+- Citation format: IEEE style (suitable for robotics/engineering texts)
 
-## Development Workflow
+### Code Quality
+- Code snippets must be validated and executable within Spec-Kit Plus or Claude Code
+- All code examples must run without syntax errors
+- Code must follow established patterns for the respective frameworks (ROS 2, NVIDIA Isaac, etc.)
 
-Code Review: All PRs must verify technical accuracy and educational value
-Testing Gates: All examples must run successfully and produce expected outputs
-Quality: Code must be suitable for educational purposes with clear comments and documentation
-Merging: Requires validation that examples work as educational tools and match book content
+### Content Structure
+- Book content must be structured for Docusaurus with modular, spec-driven architecture
+- RAG chatbot answers must rely only on book content or user-selected text
+- All diagrams must be reproducible from text prompts or code
+
+## Constraints
+
+### Project Scope
+- Book length: equivalent of 8–12 chapters (~20,000–30,000 words)
+- GitHub Pages deployment required
+- Book must compile cleanly with Docusaurus and Spec-Kit Plus
+- RAG chatbot must run end-to-end with no missing dependencies
+
+### Required Implementation Modules
+The project must include hands-on guides for:
+- ROS 2 nodes, topics, services
+- Gazebo & Unity simulation workflows
+- NVIDIA Isaac Sim + Isaac ROS pipelines
+- VLA systems (Whisper → LLM → ROS 2 action sequencing)
+- FastAPI + Qdrant + Neon Postgres + OpenAI Agents/ChatKit RAG architecture
+
+## Success Criteria
+
+### Technical Validation
+- Book builds successfully with Docusaurus + Spec-Kit Plus
+- GitHub Pages deployment verified
+- RAG chatbot answers correctly using only allowed data sources
+- All robotics content validated against official frameworks
+
+### Educational Validation
+- Code examples run without syntax errors
+- User can select text in the book and get accurate chatbot answers
+- All modules (ROS 2, Gazebo/Unity, Isaac, VLA) fully explained with diagrams, workflows, and examples
+
+### Quality Assurance
+- All content meets IEEE citation standards
+- Safety and responsible AI guidelines properly implemented
+- Modular architecture enables maintainability and updates
 
 ## Governance
 
-All development must align with educational mission of AI/robotics learning; Changes to core principles require explicit approval and educational justification; All examples must demonstrate practical AI/robotics applications; Development follows SDD methodology with spec → plan → tasks workflow; RAG chatbot knowledge base must be consistent with book content.
+### Amendment Procedure
+Changes to this constitution require:
+1. Technical review by domain experts in robotics/AI
+2. Verification that changes don't conflict with established robotics standards
+3. Testing of all affected code examples and workflows
+4. Approval by project maintainers
 
-**Version**: 1.1.0 | **Ratified**: 2025-12-08 | **Last Amended**: 2025-12-08
+### Versioning Policy
+- MAJOR: Backward incompatible changes to core principles or fundamental project direction
+- MINOR: Addition of new principles or material expansion of guidance
+- PATCH: Clarifications, wording, typo fixes, non-semantic refinements
+
+### Compliance Review
+Regular reviews should verify:
+- All content continues to meet technical accuracy standards
+- Code examples remain executable with current frameworks
+- Safety and ethical guidelines remain current with best practices

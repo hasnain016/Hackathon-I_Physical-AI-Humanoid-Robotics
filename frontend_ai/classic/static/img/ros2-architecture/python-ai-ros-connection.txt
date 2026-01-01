@@ -1,0 +1,90 @@
+# Python AI Agent to ROS 2 Controller Connection Diagram
+
+## Architecture Overview
+
+```
++-------------------+        Publish/Subscribe        +-------------------+
+|   Python AI       |         Communication          |   Robot           |
+|   Agent Node      | <--------------------------->  |   Controllers     |
+|   (rclpy)         |        (Topics)               |   (ROS 2)         |
+|                   |                               |                   |
+| - Sensor Data     |                               | - Motor Commands  |
+|   Processing      |                               | - Actuator        |
+| - Decision Making |                               |   Control         |
+| - Command         |                               | - Feedback        |
+|   Generation      |                               |   Processing      |
++-------------------+                               +-------------------+
+        |                                                   |
+        |                    Service Calls                  |
+        |    +------------------------------------------+   |
+        |    |       Request/Reply Communication        |   |
+        |    |        (Services)                        |   |
+        +--->|                                        |<--+
+             | - Calibration Services                   |
+             | - State Queries                          |
+             | - Configuration Updates                  |
+             +------------------------------------------+
+```
+
+## Detailed Data Flow
+
+```
+Sensors (Camera, LIDAR, etc.)
+         |
+         v
+   ROS 2 Topics
+         |
+         v
++-------------------+
+| Python AI Node    |
+| (rclpy)           |
+|                   |
+| 1. Process sensor |
+|    data           |
+| 2. Apply AI       |
+|    algorithms     |
+| 3. Generate       |
+|    decisions      |
++-------------------+
+         |
+         v
+   ROS 2 Topics
+         |
+         v
++-------------------+
+| Robot Controller  |
+| Nodes             |
+|                   |
+| 1. Receive AI     |
+|    commands       |
+| 2. Execute robot  |
+|    actions        |
+| 3. Send feedback  |
++-------------------+
+         |
+         v
+    Robot Actions
+   (Movement, etc.)
+```
+
+## Message Passing Example
+
+```
+AI Agent (Python)           ROS 2 Middleware           Robot Controller
++----------------+          +----------------+          +------------------+
+|                | Publish  |                | Subscribe|                  |
+| Sensor Data    |--------->| /sensor_data   |<---------| Sensor Processing|
+| Processing     |          | (sensor_msgs)  |          | Node             |
+|                |          |                |          |                  |
++----------------+          +----------------+          +------------------+
+         |                          |                          |
+         |                          |                          |
+         | Request/Reply            | Request/Reply            | Request/Reply
+         | Service Calls            | Service Calls            | Service Calls
+         |                          |                          |
++----------------+          +----------------+          +------------------+
+|                |<---------| /ai_decision   |-------->|                  |
+| Decision       | Service  | (std_srvs)     | Service | Command Execution|
+| Making         | Calls    |                | Calls   |                  |
++----------------+          +----------------+          +------------------+
+```

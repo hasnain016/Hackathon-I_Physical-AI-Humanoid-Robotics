@@ -1,0 +1,48 @@
+<!-- Gazebo vs Unity Comparison Diagram -->
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <title>Gazebo vs Unity Comparison</title>
+  <desc>Conceptual diagram comparing Gazebo physics simulation vs Unity visualization capabilities</desc>
+
+  <!-- Gazebo Section -->
+  <rect x="50" y="50" width="300" height="200" fill="#d0e8ff" stroke="#333" stroke-width="2"/>
+  <text x="200" y="80" text-anchor="middle" font-size="18" font-weight="bold">Gazebo</text>
+  <text x="200" y="110" text-anchor="middle" font-size="14" font-weight="bold">Physics Simulation</text>
+
+  <!-- Gazebo Features -->
+  <text x="70" y="150" font-size="12">• Physics Engine</text>
+  <text x="70" y="170" font-size="12">• Collision Detection</text>
+  <text x="70" y="190" font-size="12">• Dynamics Simulation</text>
+  <text x="70" y="210" font-size="12">• Sensor Simulation</text>
+  <text x="70" y="230" font-size="12">• Gravity &amp; Forces</text>
+
+  <!-- Unity Section -->
+  <rect x="450" y="50" width="300" height="200" fill="#ffe0e0" stroke="#333" stroke-width="2"/>
+  <text x="600" y="80" text-anchor="middle" font-size="18" font-weight="bold">Unity</text>
+  <text x="600" y="110" text-anchor="middle" font-size="14" font-weight="bold">Visualization</text>
+
+  <!-- Unity Features -->
+  <text x="470" y="150" font-size="12">• High-Fidelity Rendering</text>
+  <text x="470" y="170" font-size="12">• Human-Robot Interaction</text>
+  <text x="470" y="190" font-size="12">• Visual Asset Management</text>
+  <text x="470" y="210" font-size="12">• Immersive Environments</text>
+  <text x="470" y="230" font-size="12">• User Interface</text>
+
+  <!-- Complementary Relationship -->
+  <rect x="200" y="300" width="400" height="100" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="400" y="330" text-anchor="middle" font-size="16" font-weight="bold">Complementary Roles</text>
+  <text x="400" y="350" text-anchor="middle" font-size="12">Gazebo provides physics accuracy</text>
+  <text x="400" y="370" text-anchor="middle" font-size="12">Unity provides visual fidelity</text>
+
+  <!-- Arrow from Gazebo to Complementary -->
+  <line x1="200" y1="250" x2="300" y2="300" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow from Unity to Complementary -->
+  <line x1="600" y1="250" x2="500" y2="300" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

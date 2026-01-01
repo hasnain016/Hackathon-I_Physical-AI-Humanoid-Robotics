@@ -1,0 +1,90 @@
+/**
+ * Custom styles for AI & Robotics Education Platform Landing Website
+ * Color palette:
+ * - Primary: #EC4186
+ * - Secondary: #38124A
+ * - Accent: #EE544A
+ * - Background: #F6F0D7
+ */
+
+:root {
+  /* Primary Colors */
+  --ifm-color-primary: #EC4186;
+  --ifm-color-primary-dark: #d43a78;
+  --ifm-color-primary-darker: #c83771;
+  --ifm-color-primary-darkest: #a62e5d;
+  --ifm-color-primary-light: #ed5392;
+  --ifm-color-primary-lighter: #ee619b;
+  --ifm-color-primary-lightest: #f287b7;
+
+  /* Secondary Colors */
+  --ifm-color-secondary: #38124A;
+  --ifm-color-secondary-dark: #2e0f3d;
+  --ifm-color-secondary-darker: #240c2f;
+  --ifm-color-secondary-darkest: #1a0922;
+  --ifm-color-secondary-light: #421557;
+  --ifm-color-secondary-lighter: #4c1765;
+  --ifm-color-secondary-lightest: #6a218c;
+
+  /* Accent Colors */
+  --ifm-color-accent: #EE544A;
+  --ifm-color-accent-dark: #e6453a;
+  --ifm-color-accent-darker: #e0362a;
+  --ifm-color-accent-darkest: #c82e24;
+  --ifm-color-accent-light: #f0635a;
+  --ifm-color-accent-lighter: #f2726a;
+  --ifm-color-accent-lightest: #f69a91;
+
+  /* Background Colors */
+  --ifm-color-white: #F6F0D7;
+}
+
+/* Additional custom styles for the landing page */
+.hero--primary {
+  background-color: var(--ifm-color-secondary);
+}
+
+.button--primary {
+  background-color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-primary-dark);
+  border-color: var(--ifm-color-primary-dark);
+}
+
+.button--secondary {
+  background-color: var(--ifm-color-accent);
+  border-color: var(--ifm-color-accent);
+}
+
+.button--secondary:hover {
+  background-color: var(--ifm-color-accent-dark);
+  border-color: var(--ifm-color-accent-dark);
+}
+
+/* Responsive design utilities */
+@media (max-width: 996px) {
+  .responsive-container {
+    padding: 0 20px;
+  }
+}
+
+/* Accessibility improvements */
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}

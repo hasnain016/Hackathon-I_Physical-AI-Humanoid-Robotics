@@ -1,0 +1,520 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #8a5ac5; /* Medium purple */
+  --ifm-color-primary-dark: #6a3a9c; /* Rich purple */
+  --ifm-color-primary-darker: #5a2a8c;
+  --ifm-color-primary-darkest: #4a1e6b; /* Deep purple */
+  --ifm-color-primary-light: #a986b8; /* Light purple */
+  --ifm-color-primary-lighter: #c0a3cc; /* Lighter purple */
+  --ifm-color-primary-lightest: #d6c2e0; /* Very light purple */
+  --ifm-color-secondary: #6a3a9c; /* Rich purple */
+  --ifm-color-emphasis-0: #F6F0D7; /* New primary background color */
+  --ifm-color-emphasis-100: #f0e6c9;
+  --ifm-color-emphasis-200: #eae0c1;
+  --ifm-color-emphasis-300: #e3d9b8;
+  --ifm-color-emphasis-400: #ddd3af;
+  --ifm-color-emphasis-500: #d7cca7;
+  --ifm-color-emphasis-600: #c5b895;
+  --ifm-color-emphasis-700: #b3a483;
+  --ifm-color-emphasis-800: #a19071;
+  --ifm-color-emphasis-900: #8f7c5f;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* Simplified gradient background for better performance */
+body {
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 50%, #c2e9fb 100%); /* Beautiful purple to pink to blue gradient */
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Add reduced-motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .shape {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Basic shape styling with minimal animation for better performance */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  width: 60px;
+  height: 60px;
+  opacity: 0.3;
+  /* Simple fade animation instead of complex movement */
+  animation: fadeInOut 8s infinite ease-in-out;
+}
+
+.shape:nth-child(1) {
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.shape:nth-child(2) {
+  top: 70%;
+  left: 80%;
+  animation-delay: 1s;
+}
+
+.shape:nth-child(3) {
+  top: 40%;
+  left: 70%;
+  animation-delay: 2s;
+}
+
+.shape:nth-child(4) {
+  top: 20%;
+  left: 90%;
+  animation-delay: 3s;
+}
+
+.shape:nth-child(5) {
+  top: 80%;
+  left: 15%;
+  animation-delay: 4s;
+}
+
+/* Simple fade animation */
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+/* Center alignment for main content */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Ensure sufficient contrast for text elements */
+h1, h2, h3, h4, h5, h6 {
+  color: #333333; /* Dark gray for good contrast */
+}
+
+p {
+  color: #444444; /* Slightly lighter dark gray for body text */
+}
+
+/* Styling for buttons with contrast */
+button, .button, .btn {
+  background-color: #8a5ac5; /* Purple button */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover, .button:hover, .btn:hover {
+  background-color: #6a3a9c; /* Darker purple on hover */
+}
+
+/* Rounded cards with enhanced contrast */
+.card {
+  background-color: rgba(255, 255, 255, 0.92); /* Enhanced semi-transparent white for better contrast */
+  border-radius: 16px; /* More rounded corners */
+  padding: 1.5rem;
+  margin: 1rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1; /* Ensure cards appear above background elements */
+}
+
+/* Enhanced contrast for sections */
+section {
+  position: relative;
+  z-index: 1; /* Ensure sections appear above background elements */
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin: 3rem 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Enhanced contrast for main content containers */
+.container {
+  position: relative;
+  z-index: 1; /* Ensure containers appear above background elements */
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 1rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Enhanced text contrast */
+h1, h2, h3, h4, h5, h6 {
+  color: #2c184b; /* Deep purple for better contrast */
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3); /* Subtle text shadow for better readability */
+}
+
+p {
+  color: #3a2a5f; /* Darker purple for better contrast */
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Enhanced contrast for buttons */
+button, .button, .btn, .ai-button, .robotics-button {
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 15px rgba(138, 90, 197, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Additional card variants for different content types */
+.feature-card, .module-card, .testimonial-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Section styling */
+section {
+  margin: 3rem 0; /* Increased spacing between sections */
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+/* Modern spacing and layout */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -1rem;
+  justify-content: center;
+}
+
+.col {
+  flex: 1;
+  padding: 1rem;
+  min-width: 300px;
+  max-width: 350px;
+}
+
+/* AI & Robotics aesthetic enhancements */
+.hero-section {
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #8a5ac5;
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  color: #555;
+  max-width: 700px;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* Enhanced button styles for AI/Robotics theme */
+.ai-button, .robotics-button {
+  background: linear-gradient(135deg, #8a5ac5 0%, #6a3a9c 100%);
+  color: white;
+  border: none;
+  border-radius: 50px; /* Pill-shaped buttons */
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(138, 90, 197, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-button:hover, .robotics-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(138, 90, 197, 0.4);
+  background: linear-gradient(135deg, #6a3a9c 0%, #8a5ac5 100%);
+}
+
+.ai-button:active, .robotics-button:active {
+  transform: translateY(-1px);
+}
+
+/* Illustration styling */
+.ai-illustrations-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.illustration-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1; /* Ensure cards appear above background elements */
+  backdrop-filter: blur(5px);
+}
+
+.illustration-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Typography enhancements */
+.text-large {
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+.text-medium {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.text-small {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Animation for interactive elements */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Reverse float animation for background elements */
+@keyframes floatReverse {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-10px, 15px) rotate(5deg);
+  }
+  50% {
+    transform: translate(0, 20px) rotate(0deg);
+  }
+  75% {
+    transform: translate(10px, 15px) rotate(-5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Float animation for background shapes */
+@keyframes floatShape {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-20px, -30px) rotate(10deg) scale(1.1);
+  }
+  50% {
+    transform: translate(0, -50px) rotate(0deg) scale(0.9);
+  }
+  75% {
+    transform: translate(20px, -30px) rotate(-10deg) scale(1.1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* Navbar styling to match lavender/purple theme */
+.navbar {
+  background-color: rgba(230, 214, 243, 0.95) !important; /* Lavender background with slight transparency */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(138, 90, 197, 0.2);
+}
+
+.navbar__inner {
+  padding: 0 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navbar__title {
+  color: #5a2a8c; /* Darker purple for contrast */
+  font-weight: 600;
+}
+
+.navbar__brand {
+  color: #5a2a8c; /* Darker purple for contrast */
+}
+
+.navbar__link {
+  color: #5a2a8c; /* Darker purple for contrast */
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar__link:hover {
+  color: #8a5ac5; /* Medium purple on hover */
+}
+
+.navbar__link:hover:after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #8a5ac5;
+}
+
+.navbar__item {
+  margin: 0 0.5rem;
+}
+
+.navbar__item.dropdown {
+  position: relative;
+}
+
+.navbar__toggle {
+  color: #5a2a8c;
+}
+
+.navbar-sidebar__brand {
+  background-color: #E6D6F3; /* Lavender background */
+}
+
+.navbar-sidebar__backdrop {
+  background-color: rgba(230, 214, 243, 0.7);
+}
+
+/* Mobile menu styling */
+.navbar-sidebar {
+  background-color: #E6D6F3; /* Consistent lavender background */
+}
+
+.navbar-sidebar__item {
+  padding: 0.75rem 1rem;
+}
+
+.navbar-sidebar__item a {
+  color: #5a2a8c !important;
+  font-weight: 500;
+}
+
+.navbar-sidebar__close {
+  color: #5a2a8c;
+}
+
+/* Dropdown menu styling */
+.dropdown__menu {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(138, 90, 197, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.5rem 0;
+}
+
+.dropdown__link {
+  color: #5a2a8c !important;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown__link:hover {
+  background-color: rgba(138, 90, 197, 0.1);
+  color: #6a3a9c !important;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+

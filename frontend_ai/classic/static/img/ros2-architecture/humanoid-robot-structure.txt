@@ -1,0 +1,130 @@
+# Humanoid Robot Structure Diagram
+
+## Basic Humanoid Robot Topology
+
+```
+                    HEAD
+                      |
+                  (neck_joint)
+                      |
+              +-------+-------+
+              |               |
+        (left_shoulder)   (right_shoulder)
+              |               |
+         LEFT ARM         RIGHT ARM
+              |               |
+        (left_elbow)     (right_elbow)
+              |               |
+              +-------+-------+
+                      |
+                  (torso)
+                      |
+              +-------+-------+
+              |               |
+        (left_hip)        (right_hip)
+              |               |
+           LEFT LEG        RIGHT LEG
+              |               |
+        (left_knee)      (right_knee)
+              |               |
+              v               v
+          LEFT FOOT      RIGHT FOOT
+```
+
+## URDF Kinematic Chain
+
+```
+Base Link (torso)
+├── head
+│   └── (neck_joint) revolute joint
+├── left_upper_arm
+│   ├── (left_shoulder_joint) revolute joint
+│   ├── left_lower_arm
+│   │   └── (left_elbow_joint) revolute joint
+│   └── left_hand
+│       └── (left_wrist_joint) revolute joint
+├── right_upper_arm
+│   ├── (right_shoulder_joint) revolute joint
+│   ├── right_lower_arm
+│   │   └── (right_elbow_joint) revolute joint
+│   └── right_hand
+│       └── (right_wrist_joint) revolute joint
+├── left_thigh
+│   ├── (left_hip_joint) revolute joint
+│   ├── left_shin
+│   │   └── (left_knee_joint) revolute joint
+│   └── left_foot
+│       └── (left_ankle_joint) revolute joint
+└── right_thigh
+    ├── (right_hip_joint) revolute joint
+    ├── right_shin
+    │   └── (right_knee_joint) revolute joint
+    └── right_foot
+        └── (right_ankle_joint) revolute joint
+```
+
+## Joint Types Visualization
+
+### Revolute Joints (Rotate around 1 axis)
+```
+Shoulder Joint:     Elbow Joint:        Hip Joint:
+   O                  O                   O
+  /|\                /|\                 /|\
+ / | \              / | \               / | \
+O--*--O            O--*--O             O--*--O
+  /|\                /|\                 /|\
+ / | \              / | \               / | \
+O  |  O            O  |  O             O  |  O
+
+* = Joint rotation point
+```
+
+### Prismatic Joints (Linear motion)
+```
+Linear Actuator:
++-------------+
+|     |||     |  ← Moving part
+|     |||     |
+|     |||     |
++-------------+
+    Fixed Base
+```
+
+### Fixed Joints (No movement)
+```
+Sensor Mount:
++----------+    ← Sensor (fixed to link)
+|  SENSOR  |
++----------+
+     |
+     |    ← Fixed connection
+     |
++----------+
+|  ROBOT   |    ← Robot link
+|   LINK   |
++----------+
+```
+
+## 3D Representation
+
+```
+Top View:              Side View:              Front View:
+   HEAD                   HEAD                    HEAD
+    O                      O                       O
+    |                      |                       |
+    |                    TORSO                   TORSO
+   TORSO              O-------O                O-------O
+  O-------O           |       |                |   |   |
+  |   |   |           |       |                |   |   |
+  |   |   |           |       |                |   |   |
+  |   |   |           |       |                |   |   |
+ L|  R|  L|           |       |                |   |   |
+ A|  A|  A|           |       |                |   |   |
+ R|  R|  R|           |       |                |   |   |
+ M|  M|  M|           |       |                |   |   |
+  |   |   |           |       |                |   |   |
+  O   O   O           O       O                O   O   O
+ LFT RGT LFT          LFT     RGT              LFT RGT
+ ARM ARM LEG          LEG     LEG              ARM ARM
+                      ARM     ARM              LEG LEG
+```

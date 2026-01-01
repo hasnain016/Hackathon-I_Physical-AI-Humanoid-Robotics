@@ -1,0 +1,61 @@
+<!-- Sensor Simulation Chain Diagram -->
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <title>Sensor Simulation Chain</title>
+  <desc>Conceptual diagram showing the chain from raw data generation to ROS messages in sensor simulation</desc>
+
+  <!-- Raw Data Generation -->
+  <rect x="50" y="50" width="150" height="80" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <text x="125" y="80" text-anchor="middle" font-size="14" font-weight="bold">Raw Data</text>
+  <text x="125" y="100" text-anchor="middle" font-size="12">Generation</text>
+
+  <!-- Physics Simulation -->
+  <rect x="50" y="150" width="150" height="80" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <text x="125" y="180" text-anchor="middle" font-size="14" font-weight="bold">Physics</text>
+  <text x="125" y="200" text-anchor="middle" font-size="12">Simulation</text>
+
+  <!-- Noise Injection -->
+  <rect x="250" y="100" width="150" height="80" fill="#d0e8ff" stroke="#333" stroke-width="2"/>
+  <text x="325" y="130" text-anchor="middle" font-size="14" font-weight="bold">Noise</text>
+  <text x="325" y="150" text-anchor="middle" font-size="12">Injection</text>
+
+  <!-- ROS Message Conversion -->
+  <rect x="450" y="100" width="150" height="80" fill="#ffe0e0" stroke="#333" stroke-width="2"/>
+  <text x="525" y="130" text-anchor="middle" font-size="14" font-weight="bold">ROS Message</text>
+  <text x="525" y="150" text-anchor="middle" font-size="12">Conversion</text>
+
+  <!-- Topic Publishing -->
+  <rect x="650" y="100" width="150" height="80" fill="#fff2cc" stroke="#333" stroke-width="2"/>
+  <text x="725" y="130" text-anchor="middle" font-size="14" font-weight="bold">Topic</text>
+  <text x="725" y="150" text-anchor="middle" font-size="12">Publishing</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="90" x2="250" y2="140" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="200" y1="190" x2="250" y2="160" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="400" y1="140" x2="450" y2="140" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="140" x2="650" y2="140" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- LiDAR, Depth Camera, IMU -->
+  <rect x="250" y="250" width="150" height="60" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="325" y="270" text-anchor="middle" font-size="12" font-weight="bold">LiDAR</text>
+  <text x="325" y="290" text-anchor="middle" font-size="10">Point Cloud</text>
+
+  <rect x="450" y="250" width="150" height="60" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="525" y="270" text-anchor="middle" font-size="12" font-weight="bold">Depth Camera</text>
+  <text x="525" y="290" text-anchor="middle" font-size="10">Depth Image</text>
+
+  <rect x="650" y="250" width="150" height="60" fill="#e8f4e8" stroke="#333" stroke-width="2"/>
+  <text x="725" y="270" text-anchor="middle" font-size="12" font-weight="bold">IMU</text>
+  <text x="725" y="290" text-anchor="middle" font-size="10">Orientation Data</text>
+
+  <!-- Arrow from Physics to Sensors -->
+  <line x1="125" y1="230" x2="325" y2="250" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="125" y1="230" x2="525" y2="250" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="125" y1="230" x2="725" y2="250" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow Definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

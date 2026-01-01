@@ -1,0 +1,101 @@
+/**
+ * TrustedBySection component styles
+ * Updated to remove background gradient
+ */
+
+.trustedBy {
+  width: 100%;
+  padding: 3rem 1rem;
+  background: transparent;
+  color: #2c184b; /* Deep purple text to match theme */
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease 0.05s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trustedBy__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trustedBy__header {
+  margin-bottom: 2rem;
+}
+
+.trustedBy__headline {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c184b; /* Deep purple to match theme */
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.trustedBy__logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.trustedBy__logo {
+  height: 40px;
+  opacity: 0.8; /* Increased opacity for better visibility */
+  transition: all 0.3s ease;
+  filter: grayscale(0%); /* Remove grayscale for better visibility */
+}
+
+.trustedBy__logo:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 996px) {
+  .trustedBy__logos {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .trustedBy {
+    padding: 2rem 1rem;
+  }
+
+  .trustedBy__logos {
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .trustedBy__logo {
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trustedBy__logos {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .trustedBy__logo {
+    height: 28px;
+  }
+}
+
+/* Accessibility */
+.trustedBy__logo:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
