@@ -145,6 +145,15 @@
   z-index: 1000;
 }
 
+/* Ensure back-to-top button is properly positioned on mobile */
+@media (max-width: 768px) {
+  .backToTop {
+    bottom: 0.15rem; /* Move slightly up from 1.5rem */
+    right: 0.5rem; /* Double the distance from before (was 1.5rem) */
+    left: 12rem;
+  }
+}
+
 .backToTop:hover {
   background-color: #6a3a9c; /* Rich purple on hover */
   transform: translateY(-2px);
